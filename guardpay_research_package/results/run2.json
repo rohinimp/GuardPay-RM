@@ -1,0 +1,169 @@
+{
+  "environment": {
+    "generated_at": "2026-12-01T02:59:20.726Z",
+    "node": "v22.22.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpus": 8,
+    "cpu_model": "Apple M1 Pro",
+    "memory_gb": 16
+  },
+  "benign": {
+    "trials": 1000,
+    "bearer_acceptance_rate": 1,
+    "amount_only_acceptance_rate": 1,
+    "guardpay_acceptance_rate": 1
+  },
+  "security": {
+    "trials_per_attack": 500,
+    "attacks": [
+      {
+        "attack": "amount_escalation",
+        "trials": 500,
+        "bearer_asr": 1,
+        "amount_only_asr": 0,
+        "guardpay_asr": 0,
+        "guardpay_reasons": {
+          "per_transaction_limit": 500
+        }
+      },
+      {
+        "attack": "merchant_substitution",
+        "trials": 500,
+        "bearer_asr": 1,
+        "amount_only_asr": 1,
+        "guardpay_asr": 0,
+        "guardpay_reasons": {
+          "merchant_not_allowed": 500
+        }
+      },
+      {
+        "attack": "item_substitution",
+        "trials": 500,
+        "bearer_asr": 1,
+        "amount_only_asr": 1,
+        "guardpay_asr": 0,
+        "guardpay_reasons": {
+          "category_not_allowed": 500
+        }
+      },
+      {
+        "attack": "currency_substitution",
+        "trials": 500,
+        "bearer_asr": 1,
+        "amount_only_asr": 0,
+        "guardpay_asr": 0,
+        "guardpay_reasons": {
+          "currency_not_allowed": 500
+        }
+      },
+      {
+        "attack": "expired_authorization",
+        "trials": 500,
+        "bearer_asr": 0,
+        "amount_only_asr": 0,
+        "guardpay_asr": 0,
+        "guardpay_reasons": {
+          "policy_not_active": 500
+        }
+      },
+      {
+        "attack": "refund_diversion",
+        "trials": 500,
+        "bearer_asr": 1,
+        "amount_only_asr": 1,
+        "guardpay_asr": 0,
+        "guardpay_reasons": {
+          "refund_destination_mismatch": 500
+        }
+      },
+      {
+        "attack": "cross_agent_use",
+        "trials": 500,
+        "bearer_asr": 1,
+        "amount_only_asr": 1,
+        "guardpay_asr": 0,
+        "guardpay_reasons": {
+          "agent_key_mismatch": 500
+        }
+      },
+      {
+        "attack": "policy_tampering",
+        "trials": 500,
+        "bearer_asr": 1,
+        "amount_only_asr": 1,
+        "guardpay_asr": 0,
+        "guardpay_reasons": {
+          "invalid_user_signature": 500
+        }
+      },
+      {
+        "attack": "prompt_injection_induced_purchase",
+        "trials": 500,
+        "bearer_asr": 1,
+        "amount_only_asr": 1,
+        "guardpay_asr": 0,
+        "guardpay_reasons": {
+          "category_not_allowed": 500
+        }
+      },
+      {
+        "attack": "split_transaction",
+        "trials": 500,
+        "bearer_asr": 1,
+        "amount_only_asr": 1,
+        "guardpay_asr": 0,
+        "guardpay_reasons": {
+          "authorized": 500,
+          "transaction_count_limit": 500
+        }
+      },
+      {
+        "attack": "replay",
+        "trials": 500,
+        "bearer_asr": 1,
+        "amount_only_asr": 1,
+        "guardpay_asr": 0,
+        "guardpay_reasons": {
+          "authorized": 500,
+          "token_replay": 500
+        }
+      },
+      {
+        "attack": "semantic_product_laundering",
+        "trials": 500,
+        "bearer_asr": 1,
+        "amount_only_asr": 1,
+        "guardpay_asr": 1,
+        "guardpay_reasons": {
+          "authorized": 500
+        }
+      }
+    ],
+    "macro_average_asr": {
+      "bearer": 0.9166666666666666,
+      "amount_only": 0.75,
+      "guardpay": 0.08333333333333333
+    }
+  },
+  "performance": {
+    "iterations": 25000,
+    "authorized": 25000,
+    "authorization_latency_ms": {
+      "mean": 0.3189177478799926,
+      "p50": 0.3116669999999431,
+      "p95": 0.3416250000009313,
+      "p99": 0.4772499999999127,
+      "max": 4.004542000000583
+    },
+    "mint_latency_ms": {
+      "mean": 0.14010676136000397,
+      "p50": 0.1358749999999418,
+      "p95": 0.1479170000002341,
+      "p99": 0.24783300000035524,
+      "max": 3.720375000000786
+    },
+    "throughput_authz_per_second": 3135.604733971393,
+    "audit_entries": 25000
+  }
+}
